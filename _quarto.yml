@@ -2,6 +2,8 @@ project:
   type: website
   output-dir: docs
   resources:
+    - "cv.pdf"
+    - "papers/akbari-khoei-kapitza-2017.pdf"
     - "posts/obliviator/nips-slides"
     - "posts/sonar/slides"
 
