@@ -42,7 +42,7 @@ I also have background in computational mechanics, specifically working with the
 **Dec 2026**
 :::
 ::: {.g-col-10}
-Our paper *SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs* was accepted to **ICLR 2027**!
+Our paper *SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs* will appear at **ICLR 2027**!
 :::
 ::: {.g-col-2}
 **Jan 2026**
@@ -82,7 +82,7 @@ Our paper *Homomorphically Encrypted Biometric Template Fusion and Matching* was
 ::: {.g-col-12 .g-col-md-8}
 <span style="font-size: 1.15em;">**SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs**</span><br>
 <u>Ramin Akbari</u>, Mashrur Morshed, Vishnu Boddeti<br>
-*Accepted at the International Conference on Learning Representations (ICLR 2027)*
+*International Conference on Learning Representations (ICLR 2027)*
 
 In this work, we present **SONAR**, a method that helps masked diffusion language models explore reasoning strategies they often overlook. When generating multiple solutions to the same problem, these models can repeatedly follow the same unsuccessful approach. SONAR uses spectral analysis to measure overlap between the model’s internal representations of these solutions. It sends this information back through the model as a diversity signal, adjusting the samples’ representations to encourage different reasoning paths without changing the model’s weights. In coding and mathematics experiments, SONAR solves more problems and uncovers a wider range of valid strategies, suggesting that some reasoning abilities are already present but difficult to access through ordinary sampling.
 
