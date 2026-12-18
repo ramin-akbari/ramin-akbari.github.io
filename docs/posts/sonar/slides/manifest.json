@@ -1,7 +1,7 @@
 {
   "format_version": 1,
-  "source_offline_html_sha256": "94d4a10e49998dfc79d7199892c96c52ddaefc68a9f4aa712fe520293fdf903d",
-  "web_html_sha256": "f11ec0910c83a2b6bc6470e9daeaf1219611fc0472e1c047f335ce94c0eddd40",
+  "source_offline_html_sha256": "11f3d48d53efa6b92c64f4e99791919e26c401d4c9a8bfa32ad73a66bedeaccb",
+  "web_html_sha256": "dfb9f86832ba8103faa16dafd5b177ef8e89975217020f8f01a4137ebb23fc56",
   "logical_slides": 25,
   "presenter_states": [
     1,
@@ -30,17 +30,17 @@
     6,
     4
   ],
-  "media_bytes": 158615097,
+  "media_bytes": 158784533,
   "assets": {
-    "media/f6f828e84e412ba17753a2607461712515775236b2ea273239db5de3dc54e5f2.jpg": {
+    "media/4d50a215dfac19dd36352a820d857f71d536b587318f47a5a772b19664798405.jpg": {
       "mime": "image/jpeg",
-      "bytes": 916412,
-      "sha256": "f6f828e84e412ba17753a2607461712515775236b2ea273239db5de3dc54e5f2"
+      "bytes": 1051796,
+      "sha256": "4d50a215dfac19dd36352a820d857f71d536b587318f47a5a772b19664798405"
     },
-    "media/5c84319f4200c96ea92a810bd3f9936c859db22e50d70a4a50568a92eba10693.mp4": {
+    "media/dbe1fcf9438bd40f87bbff9d9ea70fcbe56c12f0555e19832703b802b034455f.mp4": {
       "mime": "video/mp4",
-      "bytes": 1252189,
-      "sha256": "5c84319f4200c96ea92a810bd3f9936c859db22e50d70a4a50568a92eba10693"
+      "bytes": 1286241,
+      "sha256": "dbe1fcf9438bd40f87bbff9d9ea70fcbe56c12f0555e19832703b802b034455f"
     },
     "media/0949ee9c9ecef143cdc731a9df96a3291448ff818dd866e78f847a76f6a8f67a.jpg": {
       "mime": "image/jpeg",
