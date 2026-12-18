@@ -14,33 +14,6 @@ body {
     margin-right: 2px;
 }
 
-/* The still already includes the caption. Show the live caption once the loop starts. */
-.sonar-thumbnail {
-    display: block;
-    position: relative;
-    container-type: inline-size;
-    overflow: hidden;
-    border-radius: 25px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background: #1a1b26;
-}
-
-.sonar-thumbnail video {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    pointer-events: none;
-}
-
-.sonar-thumbnail span {
-    position: absolute;
-    top: 4%;
-    left: 4.5%;
-    font: bold 4.9cqw/1.1 Charter, Georgia, serif;
-    color: #d4ebff;
-    text-shadow: 0 1px 2px #050d18;
-}
-
 /* --- 2. LAYOUT ALIGNMENT (Shared by Blog List and Individual Posts) --- */
 /* Notice we target BOTH .blog-page and .post-page here */
 

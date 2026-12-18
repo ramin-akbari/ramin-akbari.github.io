@@ -77,11 +77,11 @@ Our paper *Homomorphically Encrypted Biometric Template Fusion and Matching* was
 
 ::: {.g-col-12 .g-col-md-4}
 ```{=html}
-<a class="sonar-thumbnail" href="posts/sonar/slides/index.html" aria-label="Open the SONAR slides">
-  <video autoplay muted playsinline loop aria-hidden="true" poster="posts/sonar/thumbnail-transparent.png?v=2" onplaying="this.nextElementSibling.hidden = false">
-    <source src="posts/sonar/radar-loop.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
-  </video>
-  <span hidden aria-hidden="true">Spectral Diversity</span>
+<a class="d-block" href="posts/sonar/slides/index.html" aria-label="Open the SONAR slides">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="posts/sonar/thumbnail.png?v=3">
+    <img src="posts/sonar/radar-loop.gif" alt="" width="752" height="423" class="img-fluid w-100 rounded" loading="lazy" decoding="async">
+  </picture>
 </a>
 ```
 :::
@@ -105,7 +105,14 @@ In this work, we present **SONAR**, a method that helps masked diffusion languag
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4}
-![](/posts/obliviator/teaser.png){width="100%" .rounded}
+```{=html}
+<a class="d-block" href="posts/obliviator/neurips-slides/" aria-label="Open the Obliviator slides">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="posts/obliviator/reading-room.png">
+    <img src="posts/obliviator/reading-room.gif" alt="" width="750" height="465" class="img-fluid w-100 rounded" loading="lazy" decoding="async">
+  </picture>
+</a>
+```
 :::
 
 ::: {.g-col-12 .g-col-md-8}

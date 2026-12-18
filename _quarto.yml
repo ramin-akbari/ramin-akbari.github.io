@@ -7,6 +7,10 @@ project:
     - "posts/obliviator/neurips-slides"
     - "posts/obliviator/nips-slides" # Redirect and original Keynote assets
     - "posts/sonar/slides"
+    - "posts/obliviator/reading-room.gif"
+    - "posts/obliviator/reading-room.png"
+    - "posts/sonar/radar-loop.gif"
+    - "posts/sonar/thumbnail.png"
     - "posts/sonar/radar-loop.mp4"
     - "posts/sonar/thumbnail-transparent.png"
 

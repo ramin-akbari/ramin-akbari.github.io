@@ -4,7 +4,7 @@ author: "Ramin Akbari"
 date: "2026-03-10"
 subtitle: "NeurIPS 2025"
 categories: [Representation Learning, Statistical Independence, Kernel Methods]
-image: "teaser.png"
+image: "reading-room.gif"
 toc: true
 description: |
   This post discusses **Obliviator**, a method for capturing and removing specific concept dependencies within the learned representations of pre-trained language models. Concept erasure presents two central challenges: first, the need to target all types of dependencies for complete erasure; and second, the requirement to leave unrelated information untouched. We elaborate on how Obliviator navigates this balance to achieve a strong benchmark in utility-erasure trade-off.<br><br>
