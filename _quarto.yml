@@ -4,7 +4,8 @@ project:
   resources:
     - "cv.pdf"
     - "papers/akbari-khoei-kapitza-2017.pdf"
-    - "posts/obliviator/nips-slides"
+    - "posts/obliviator/neurips-slides"
+    - "posts/obliviator/nips-slides" # Redirect and original Keynote assets
     - "posts/sonar/slides"
 
 website:

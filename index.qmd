@@ -115,7 +115,7 @@ In this work, we present **Obliviator**, a method for performing concept erasure
   <a href="https://github.com/ramin-akbari/Obliviator" class="btn btn-outline-dark btn-sm"><i class="bi bi-github"></i> Code</a>
   <a href="https://openreview.net/forum?id=GcjpjIHDZn" class="btn btn-outline-success btn-sm"><i class="bi bi-journal-check"></i> OpenReview</a>
   <a href="/posts/obliviator/poster.png" class="btn btn-outline-success btn-sm"><i class="bi bi-easel"></i> Poster</a>
-  <a href="posts/obliviator/nips-slides/index.html" class="btn btn-outline-success btn-sm"><i class="bi bi-file-slides"></i> Slides</a>
+  <a href="posts/obliviator/neurips-slides/" class="btn btn-outline-success btn-sm"><i class="bi bi-file-slides"></i> Slides</a>
 </div>
 :::
 
