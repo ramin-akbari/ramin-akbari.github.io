@@ -42,7 +42,7 @@ I also have background in computational mechanics, specifically working with the
 **Dec 2026**
 :::
 ::: {.g-col-10}
-Our paper *SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs* will appear at **ICLR 2027**!
+Our paper *SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs* was accepted to **ICLR 2027**!
 :::
 ::: {.g-col-2}
 **Jan 2026**
@@ -76,7 +76,14 @@ Our paper *Homomorphically Encrypted Biometric Template Fusion and Matching* was
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4}
-[![SONAR spectral diversification illustration](/posts/sonar/thumbnail-transparent.png){width="100%" .rounded style="background-color:#1A1B26;"}](posts/sonar/slides/index.html)
+```{=html}
+<a class="sonar-thumbnail" href="posts/sonar/slides/index.html" aria-label="Open the SONAR slides">
+  <video autoplay muted playsinline loop aria-hidden="true" poster="posts/sonar/thumbnail-transparent.png?v=2" onplaying="this.nextElementSibling.hidden = false">
+    <source src="posts/sonar/radar-loop.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+  </video>
+  <span hidden aria-hidden="true">Spectral Diversity</span>
+</a>
+```
 :::
 
 ::: {.g-col-12 .g-col-md-8}
