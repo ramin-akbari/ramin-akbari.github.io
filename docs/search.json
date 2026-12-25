@@ -11,7 +11,7 @@
     "href": "index.html",
     "title": "Ramin Akbari",
     "section": "",
-    "text": "I work on statistical machine learning, with a focus on the mathematics of controlling learned representations. I study how to change what a model retains to reduce bias, protect privacy, and make AI systems fairer and safer.\n    My advisor is Dr. Vishnu Boddeti.\n  \n  \n    View CV \n    Email\n    Scholar\n    GitHub\n    LinkedIn"
+    "text": "I use the mathematics of statistical learning to understand and steer model behavior through the geometry of learned representations.\n    For AI safety, I reshape representations to make sensitive attributes harder to infer while preserving task-relevant information.\n    For inference-time scaling, I guide the search through representation space to help models explore reasoning paths they might otherwise miss.\n    My advisor is Dr. Vishnu Boddeti.\n  \n  \n    View CV \n    Email\n    Scholar\n    GitHub\n    LinkedIn"
   },
   {
     "objectID": "index.html#selected-publications",

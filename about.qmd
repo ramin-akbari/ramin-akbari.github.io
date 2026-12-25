@@ -4,6 +4,12 @@ body-classes: about-page
 search: false
 ---
 
-I'm [Ramin Akbari](index.qmd), a Ph.D. student in Computer Science and Engineering at Michigan State University. I study statistical machine learning and the mathematics of controlling learned representations.
+I'm [Ramin Akbari](index.qmd), a Ph.D. student in Computer Science and Engineering at Michigan State University.
+
+I use the mathematics of statistical learning to understand and steer model behavior through the geometry of learned representations.
+
+For [AI safety](index.qmd#obliviator), I reshape representations to make sensitive attributes harder to infer while preserving task-relevant information.
+
+For [inference-time scaling](index.qmd#sonar), I guide the search through representation space to help models explore reasoning paths they might otherwise miss.
 
 You can find my [selected publications](index.qmd#selected-publications), read my [blog](blog.qmd), or [view my CV](cv.pdf).
