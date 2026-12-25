@@ -2,17 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Ph.D.&nbsp;student in Computer Science and Engineering at Michigan State University. My research focuses on controlling learned representations in machine learning.">
 
 <title>Ramin Akbari</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -24,27 +31,27 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./assets/mark.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6a86a78734811510b7e3c4ad5777225b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f6dd98ab9cf7967d067338a49a1b7504.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6a86a78734811510b7e3c4ad5777225b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-542c51d700cca464bdfb89b675c68b4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fa179a6117eb844f08801b808d41fb0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-542c51d700cca464bdfb89b675c68b4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -72,38 +79,13 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&amp;family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&amp;display=swap" rel="stylesheet">
-
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const timeSpan = document.getElementById("manual-reading-time");
-    const metaGrid = document.querySelector(".quarto-title-meta");
-
-    if (timeSpan && metaGrid) {
-      const newDiv = document.createElement("div");
-      newDiv.innerHTML = `
-        <div class="quarto-title-meta-heading">READING TIME</div>
-        <div class="quarto-title-meta-contents">
-          <p><i class="bi bi-clock" style="margin-right: 4px;"></i>${timeSpan.textContent}</p>
-        </div>
-      `;
-
-      if (metaGrid.children.length > 1) {
-        metaGrid.insertBefore(newDiv, metaGrid.children[1]);
-      } else {
-        metaGrid.appendChild(newDiv);
-      }
-    }
-  });
-</script>
+<script defer="" src="./assets/site.js"></script>
 
 
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed home-page quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -126,6 +108,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -155,13 +138,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -246,7 +235,8 @@ ul.task-list li input[type="checkbox"] {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -255,10 +245,20 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -269,28 +269,44 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/mark.svg" alt="Ramin Akbari" class="navbar-logo light-content">
+    <img src="./assets/mark.svg" alt="Ramin Akbari" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Ramin Akbari</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#selected-publications"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#news"> 
+<span class="menu-text">News</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="./blog.html"> 
 <span class="menu-text">Blog</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./cv.pdf"> 
+<span class="menu-text">CV</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -300,134 +316,152 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Ramin Akbari</h1>
-</div>
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
 
 
 
-<div class="quarto-title-meta column-page">
 
-    
-  
-    
+
+<div class="profile">
+  <div class="portrait">
+    <img src="assets/ramin-akbari.webp" width="780" height="953" alt="Ramin Akbari" fetchpriority="high">
   </div>
-  
-
-
-</header>
-
-
-<div class="grid">
-<div class="g-col-12 g-col-md-8">
-<p>Hey there! I am a Ph.D.&nbsp;student in Computer Science and Engineering at Michigan State University, advised by <a href="https://vishnu.boddeti.net/" class="advisor-link">Dr.&nbsp;Vishnu Boddeti</a>. I work on statistical machine learning with a primary focus on the mathematics of controlling representations. My research aims to develop algorithms that mitigate bias in AI models, improve fairness, protect data privacy, and advance safe and trustworthy AI systems.</p>
-<p>I also have background in computational mechanics, specifically working with the eXtended Finite Element Method (XFEM), computational homogenization and the constitutive modeling of hyper-elastic material.</p>
-<ul>
-<li><strong>Ph.D.&nbsp;Student in Computer Science</strong> | Michigan State University</li>
-<li><strong>M.Sc. in Structural Mechanics</strong> | Sharif University of Technology</li>
-<li><strong>B.Sc. in Civil Engineering</strong> | University of Tehran</li>
-</ul>
-<p><br></p>
-<div class="button-container">
-<p><a href="https://github.com/ramin-akbari" class="btn btn-outline-primary btn-sm"><i class="bi bi-github"></i> GitHub</a> <a href="https://scholar.google.com/citations?user=Q2kM_tcAAAAJ&amp;hl=en" class="btn btn-outline-primary btn-sm"><i class="bi bi-mortarboard"></i> Google Scholar</a> <a href="cv.pdf" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-person"></i> CV</a> <a href="https://www.linkedin.com/in/ramin-akbari-a7580025b/" class="btn btn-outline-primary btn-sm"><i class="bi bi-linkedin"></i> LinkedIn</a> <a href="mailto:akbarigh@msu.edu" class="btn btn-outline-dark btn-sm"><i class="bi bi-envelope"></i> Email</a></p>
+  <header class="identity quarto-title-block" id="title-block-header">
+    <h1>Ramin Akbari</h1>
+    <p>Ph.D. student in Computer Science and Engineering<br>
+      <span>Michigan State University</span></p>
+  </header>
+  <div class="bio">
+    <p>I work on statistical machine learning, with a focus on the mathematics of controlling learned representations. I study how to change what a model retains to reduce bias, protect privacy, and make AI systems fairer and safer.</p>
+    <p>My advisor is <a href="https://vishnu.boddeti.net/">Dr. Vishnu Boddeti</a>.</p>
+  </div>
+  <nav class="contact-links" aria-label="Contact and profiles">
+    <a class="view-cv" href="cv.pdf">View CV <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    <a href="mailto:akbarigh@msu.edu" aria-label="Email" title="Email"><i class="bi bi-envelope" aria-hidden="true"></i><span>Email</span></a>
+    <a href="https://scholar.google.com/citations?user=Q2kM_tcAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Scholar</span></a>
+    <a href="https://github.com/ramin-akbari" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    <a href="https://www.linkedin.com/in/ramin-akbari-a7580025b/" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+  </nav>
 </div>
-</div>
-<div class="g-col-12 g-col-md-4">
-<p><img src="ramin2.jpg" class="rounded img-fluid" style="width:85.0%"></p>
-</div>
-</div>
-<p><br></p>
-<section id="news" class="level2">
-<h2 class="anchored" data-anchor-id="news">📢 News</h2>
-<div class="grid" style="row-gap: 0.2rem;">
-<div class="g-col-2">
-<p><strong>Dec 2026</strong></p>
-</div>
-<div class="g-col-10">
-<p>Our paper <em>SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs</em> was accepted to <strong>ICLR 2027</strong>!</p>
-</div>
-<div class="g-col-2">
-<p><strong>Jan 2026</strong></p>
-</div>
-<div class="g-col-10">
-<p>Extended my internship at <strong>Sartorius</strong> for the spring semester.</p>
-</div>
-<div class="g-col-2">
-<p><strong>Sep 2025</strong></p>
-</div>
-<div class="g-col-10">
-<p>Our paper <em>Obliviator Reveals the Cost of Nonlinear Guardedness in Concept Erasure</em> was accepted to <strong>NeurIPS 2025</strong>!</p>
-</div>
-<div class="g-col-2">
-<p><strong>Aug 2025</strong></p>
-</div>
-<div class="g-col-10">
-<p>Started my internship at <strong>Sartorius</strong> in Ann Arbor.</p>
-</div>
-<div class="g-col-2">
-<p><strong>Jun 2025</strong></p>
-</div>
-<div class="g-col-10">
-<p>Our paper <em>Homomorphically Encrypted Biometric Template Fusion and Matching</em> was accepted to <strong>TBIOM</strong>!</p>
-</div>
-</div>
-</section>
+<div class="research-index">
 <section id="selected-publications" class="level2">
-<h2 class="anchored" data-anchor-id="selected-publications">📝 Selected Publications</h2>
-<div class="grid">
-<div class="g-col-12 g-col-md-4">
-<a class="d-block" href="posts/sonar/slides/index.html" aria-label="Open the SONAR slides">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="posts/sonar/thumbnail.png?v=3">
-    <img src="posts/sonar/radar-loop.gif" alt="" width="752" height="423" class="img-fluid w-100 rounded" loading="lazy" decoding="async">
-  </picture>
-</a>
-</div>
-<div class="g-col-12 g-col-md-8">
-<p><span style="font-size: 1.15em;"><strong>SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs</strong></span><br> <u>Ramin Akbari</u>, Mashrur Morshed, Vishnu Boddeti<br> <em>International Conference on Learning Representations (ICLR 2027)</em></p>
-<p>In this work, we present <strong>SONAR</strong>, a method that helps masked diffusion language models explore reasoning strategies they often overlook. When generating multiple solutions to the same problem, these models can repeatedly follow the same unsuccessful approach. SONAR uses spectral analysis to measure overlap between the model’s internal representations of these solutions. It sends this information back through the model as a diversity signal, adjusting the samples’ representations to encourage different reasoning paths without changing the model’s weights. In coding and mathematics experiments, SONAR solves more problems and uncovers a wider range of valid strategies, suggesting that some reasoning abilities are already present but difficult to access through ordinary sampling.</p>
-<div class="button-container">
-<p><a href="posts/sonar/slides/index.html" class="btn btn-outline-success btn-sm"><i class="bi bi-file-slides"></i> Slides</a></p>
-</div>
-</div>
-</div>
-<hr>
-<div class="grid">
-<div class="g-col-12 g-col-md-4">
-<a class="d-block" href="posts/obliviator/neurips-slides/" aria-label="Open the Obliviator slides">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="posts/obliviator/reading-room.png">
-    <img src="posts/obliviator/reading-room.gif" alt="" width="750" height="465" class="img-fluid w-100 rounded" loading="lazy" decoding="async">
-  </picture>
-</a>
-</div>
-<div class="g-col-12 g-col-md-8">
-<p><span style="font-size: 1.15em;"><strong>Obliviator Reveals the Cost of Nonlinear Guardedness in Concept Erasure</strong></span><br> <u>Ramin Akbari</u>*, Milad Afshari*, Vishnu Boddeti<br> <em>Advances in Neural Information Processing Systems (NeurIPS), Dec 2025</em></p>
-<p>In this work, we present <strong>Obliviator</strong>, a method for performing concept erasure on pre-trained language models. Concept erasure poses two central challenges: first, capturing all types of dependencies between the concept and the learned representation; and second, keeping unrelated information intact. Obliviator addresses the shortcomings of current methods by guarding concepts against nonlinear adversaries while preserving more information for the same level of concept leakage compared to baselines, setting a formidable benchmark for the utility-erasure trade-off.</p>
-<div class="button-container">
-<p><a href="posts/obliviator/index.html" class="btn btn-outline-primary btn-sm" style=""><i class="bi bi-file-richtext"></i> Blog</a> <a href="https://arxiv.org/abs/2603.07529" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-pdf"></i> arXiv</a> <a href="https://github.com/ramin-akbari/Obliviator" class="btn btn-outline-dark btn-sm"><i class="bi bi-github"></i> Code</a> <a href="https://openreview.net/forum?id=GcjpjIHDZn" class="btn btn-outline-success btn-sm"><i class="bi bi-journal-check"></i> OpenReview</a> <a href="./posts/obliviator/poster.png" class="btn btn-outline-success btn-sm"><i class="bi bi-easel"></i> Poster</a> <a href="posts/obliviator/neurips-slides/" class="btn btn-outline-success btn-sm"><i class="bi bi-file-slides"></i> Slides</a></p>
-</div>
-</div>
-</div>
+<h2 class="anchored" data-anchor-id="selected-publications">Selected publications</h2>
+<article class="paper" id="sonar">
+  <a class="artwork" href="posts/sonar/slides/index.html" aria-label="Open the SONAR slides">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/radar-still.webp" type="image/webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="posts/sonar/thumbnail.png">
+      <source srcset="assets/radar-loop.webp" type="image/webp">
+      <img src="posts/sonar/radar-loop.gif" alt="" width="752" height="423" loading="lazy" decoding="async">
+    </picture>
+  </a>
+  <div class="paper-info">
+    <h3 class="no-anchor"><a href="posts/sonar/slides/index.html">SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs</a></h3>
+    <p class="authors"><strong>Ramin Akbari</strong>, Mashrur Morshed, Vishnu Boddeti</p>
+    <p class="venue">International Conference on Learning Representations (ICLR&nbsp;2027)</p>
+    <div class="paper-links">
+      <a href="posts/sonar/slides/index.html"><i class="bi bi-file-slides" aria-hidden="true"></i> Slides</a>
+      <details><summary>Abstract</summary><p>In this work, we present <strong>SONAR</strong>, a method that helps masked diffusion language models explore reasoning strategies they often overlook. When generating multiple solutions to the same problem, these models can repeatedly follow the same unsuccessful approach. SONAR uses spectral analysis to measure overlap between the model’s internal representations of these solutions. It sends this information back through the model as a diversity signal, adjusting the samples’ representations to encourage different reasoning paths without changing the model’s weights. In coding and mathematics experiments, SONAR solves more problems and uncovers a wider range of valid strategies, suggesting that some reasoning abilities are already present but difficult to access through ordinary sampling.</p></details>
+    </div>
+  </div>
+</article>
+<article class="paper" id="obliviator">
+  <a class="artwork" href="posts/obliviator/neurips-slides/" aria-label="Open the Obliviator slides">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/reading-room-still.webp" type="image/webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="posts/obliviator/reading-room.png">
+      <source srcset="assets/reading-room.webp" type="image/webp">
+      <img src="posts/obliviator/reading-room.gif" alt="" width="750" height="465" loading="lazy" decoding="async">
+    </picture>
+  </a>
+  <div class="paper-info">
+    <h3 class="no-anchor"><a href="posts/obliviator/index.html">Obliviator Reveals the Cost of Nonlinear Guardedness in Concept Erasure</a></h3>
+    <p class="authors"><strong>Ramin Akbari*</strong>, Milad Afshari*, Vishnu Boddeti</p>
+    <p class="venue">Advances in Neural Information Processing Systems (NeurIPS),&nbsp;Dec&nbsp;2025</p>
+    <div class="paper-links">
+      <a href="posts/obliviator/neurips-slides/"><i class="bi bi-file-slides" aria-hidden="true"></i> Slides</a>
+      <a href="posts/obliviator/index.html">Blog</a>
+      <a href="https://arxiv.org/abs/2603.07529">arXiv</a>
+      <a href="https://github.com/ramin-akbari/Obliviator">Code</a>
+      <a href="https://openreview.net/forum?id=GcjpjIHDZn">OpenReview</a>
+      <a href="posts/obliviator/poster.png">Poster</a>
+      <details><summary>Abstract</summary><p>In this work, we present <strong>Obliviator</strong>, a method for performing concept erasure on pre-trained language models. Concept erasure poses two central challenges: first, capturing all types of dependencies between the concept and the learned representation; and second, keeping unrelated information intact. Obliviator addresses the shortcomings of current methods by guarding concepts against nonlinear adversaries while preserving more information for the same level of concept leakage compared to baselines, setting a formidable benchmark for the utility-erasure trade-off.</p></details>
+    </div>
+  </div>
+</article>
 </section>
+<section id="news" class="level2">
+<h2 class="anchored" data-anchor-id="news">News</h2>
+<ol class="news-feed">
+  <li><time datetime="2026-12">Dec 2026</time> Our paper <a href="#sonar">SONAR</a> was accepted to <strong>ICLR 2027</strong>!</li>
+  <li><time datetime="2026-01">Jan 2026</time> I extended my internship at <strong>Sartorius</strong> for the spring semester.</li>
+  <li><time datetime="2025-09">Sep 2025</time> Our paper <a href="#obliviator">Obliviator</a> was accepted to <strong>NeurIPS 2025</strong>!</li>
+  <li><time datetime="2025-08">Aug 2025</time> I started my internship at <strong>Sartorius</strong> in Ann Arbor.</li>
+  <li><time datetime="2025-06">Jun 2025</time> Our paper <em>Homomorphically Encrypted Biometric Template Fusion and Matching</em> was accepted to <strong>TBIOM</strong>!</li>
+</ol>
+</section>
+</div>
+<section id="education" class="level2">
+<h2 class="anchored" data-anchor-id="education">Education</h2>
+<dl class="degrees">
+  <div><dt>Ph.D. student in Computer Science</dt> <dd>Michigan State University</dd></div>
+  <div><dt>M.Sc. in Structural Mechanics</dt> <dd>Sharif University of Technology</dd></div>
+  <div><dt>B.Sc. in Civil Engineering</dt> <dd>University of Tehran</dd></div>
+</dl>
+<p>My earlier work in computational mechanics covered the extended finite element method (XFEM), computational homogenization, and constitutive modeling of hyperelastic materials.</p>
+
+
+</section>
+
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -506,7 +540,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -515,8 +550,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -530,6 +626,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -692,44 +789,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -828,7 +935,39 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><a href="./index.html">Ramin Akbari</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="mailto:akbarigh@msu.edu">
+<p>Email</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/ramin-akbari">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./cv.pdf">
+<p>CV</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

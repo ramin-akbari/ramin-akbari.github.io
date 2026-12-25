@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36 -12 650 454" fill="none" stroke="#208c80" stroke-width="1.1">
+  <defs>
+    <path id="contour" d="M-305-28C-290-109-210-37-179-105S-147-194-43-140S79-155 148-136S185-45 252-32S318 64 217 76S152 223 38 169S-57 84-163 109S-312 47-305-28Z"/>
+  </defs>
+  <g transform="translate(291 206) rotate(-23)">
+    <use href="#contour"/>
+    <use href="#contour" transform="scale(.96) rotate(1)"/>
+    <use href="#contour" transform="scale(.92) rotate(2)"/>
+    <use href="#contour" transform="scale(.88) rotate(3)"/>
+    <use href="#contour" transform="scale(.84) rotate(4)"/>
+    <use href="#contour" transform="scale(.80) rotate(5)"/>
+    <use href="#contour" transform="scale(.76) rotate(6)"/>
+    <use href="#contour" transform="scale(.72) rotate(7)"/>
+    <use href="#contour" transform="scale(.68) rotate(8)"/>
+    <use href="#contour" transform="scale(.64) rotate(9)"/>
+    <use href="#contour" transform="scale(.60) rotate(10)"/>
+    <use href="#contour" transform="scale(.56) rotate(11)"/>
+    <use href="#contour" transform="scale(.52) rotate(12)"/>
+    <use href="#contour" transform="scale(.48) rotate(13)"/>
+    <use href="#contour" transform="scale(.44) rotate(14)"/>
+  </g>
+</svg>

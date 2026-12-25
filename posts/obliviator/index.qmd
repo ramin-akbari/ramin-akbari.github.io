@@ -5,19 +5,28 @@ date: "2026-03-10"
 subtitle: "NeurIPS 2025"
 categories: [Representation Learning, Statistical Independence, Kernel Methods]
 image: "reading-room.gif"
+image-animated: "assets/reading-room.webp"
+image-still: "assets/reading-room-still.webp"
 toc: true
-description: |
-  This post discusses **Obliviator**, a method for capturing and removing specific concept dependencies within the learned representations of pre-trained language models. Concept erasure presents two central challenges: first, the need to target all types of dependencies for complete erasure; and second, the requirement to leave unrelated information untouched. We elaborate on how Obliviator navigates this balance to achieve a strong benchmark in utility-erasure trade-off.<br><br>
-  <div class="button-container">
-  <a href="https://arxiv.org/abs/2603.07529" class="btn btn-outline-dark btn-sm"><i class="bi bi-file-earmark-pdf"></i> arXiv</a>
-  <a href="https://github.com/ramin-akbari/Obliviator" class="btn btn-outline-dark btn-sm"><i class="bi bi-github"></i> Code</a>
-  <a href="/posts/obliviator/neurips-slides/" class="btn btn-outline-dark btn-sm"><i class="bi bi-file-slides"></i> Slides</a>
-  <a href="/posts/obliviator/poster.png" class="btn btn-outline-dark btn-sm"><i class="bi bi-easel"></i> Poster</a>
-  </div>
-page-layout: full
+toc-title: "On this page"
+lightbox: true
 body-classes: post-page
+description: "How can a language model forget a sensitive attribute like gender while keeping the information it needs to predict a profession? Obliviator tackles this problem by targeting nonlinear dependencies in learned representations."
+duration: "20 min"
+paperlinks:
+  - {text: arXiv, href: "https://arxiv.org/abs/2603.07529"}
+  - {text: Code, href: "https://github.com/ramin-akbari/Obliviator"}
+  - {text: Slides, href: "/posts/obliviator/neurips-slides/"}
+  - {text: Poster, href: "/posts/obliviator/poster.png"}
 ---
-<span id="manual-reading-time" style="display:none;">20 mins</span>
+
+::: {.paper-links .article-links}
+[arXiv](https://arxiv.org/abs/2603.07529)
+[Code](https://github.com/ramin-akbari/Obliviator)
+[Slides](/posts/obliviator/neurips-slides/)
+[Poster](/posts/obliviator/poster.png)
+[{{< meta duration >}} read]{.duration}
+:::
 
 ## Concept Erasure and its Motivation
 Concept erasure is a straightforward idea: we want to remove a specific concept from the learned representations of a model. In doing so, we must ensure that all other unrelated information in those representations remains untouched.

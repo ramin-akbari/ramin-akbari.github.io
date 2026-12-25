@@ -2,66 +2,61 @@ project:
   type: website
   output-dir: docs
   resources:
-    - "cv.pdf"
-    - "papers/akbari-khoei-kapitza-2017.pdf"
-    - "posts/obliviator/neurips-slides"
-    - "posts/obliviator/nips-slides" # Redirect and original Keynote assets
-    - "posts/sonar/slides"
-    - "posts/obliviator/reading-room.gif"
-    - "posts/obliviator/reading-room.png"
-    - "posts/sonar/radar-loop.gif"
-    - "posts/sonar/thumbnail.png"
-    - "posts/sonar/radar-loop.mp4"
-    - "posts/sonar/thumbnail-transparent.png"
+    - assets
+    - cv.pdf
+    - papers/akbari-khoei-kapitza-2017.pdf
+    - posts/obliviator/neurips-slides
+    - posts/obliviator/nips-slides # Redirect for existing bookmarks
+    - posts/obliviator/reading-room.gif
+    - posts/obliviator/reading-room.png
+    - posts/obliviator/teaser.png
+    - posts/obliviator/poster.png
+    - posts/sonar/slides
+    - posts/sonar/radar-loop.gif
+    - posts/sonar/thumbnail.png
+    - posts/sonar/radar-loop.mp4
+    - posts/sonar/thumbnail-transparent.png
 
 website:
   title: "Ramin Akbari"
+  favicon: assets/mark.svg
   navbar:
-    left:
+    logo: assets/mark.svg
+    logo-alt: "Ramin Akbari"
+    pinned: true
+    collapse-below: md
+    right:
+      - text: Publications
+        href: index.qmd#selected-publications
+      - text: News
+        href: index.qmd#news
       - href: blog.qmd
         text: Blog
-
-reading-time: true
+      - href: cv.pdf
+        text: CV
+  page-footer:
+    left: "[Ramin Akbari](index.qmd)"
+    right:
+      - text: Email
+        href: mailto:akbarigh@msu.edu
+      - text: GitHub
+        href: https://github.com/ramin-akbari
+      - text: CV
+        href: cv.pdf
 
 format:
   html:
     theme:
-      light: cosmo
-      dark: cyborg
-    darkmode: true
-    default-style: dark
-    mainfont: "Merriweather"
-    fontsize: 0.95em
+      light: [default, light.scss]
+      dark: [default, dark.scss]
     css: styles.css
     include-in-header:
       text: |
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
-
-        <script>
-          document.addEventListener("DOMContentLoaded", function() {
-            const timeSpan = document.getElementById("manual-reading-time");
-            const metaGrid = document.querySelector(".quarto-title-meta");
-
-            if (timeSpan && metaGrid) {
-              const newDiv = document.createElement("div");
-              newDiv.innerHTML = `
-                <div class="quarto-title-meta-heading">READING TIME</div>
-                <div class="quarto-title-meta-contents">
-                  <p><i class="bi bi-clock" style="margin-right: 4px;"></i>${timeSpan.textContent}</p>
-                </div>
-              `;
-
-              if (metaGrid.children.length > 1) {
-                metaGrid.insertBefore(newDiv, metaGrid.children[1]);
-              } else {
-                metaGrid.appendChild(newDiv);
-              }
-            }
-          });
-        </script>
-    toc: true
-    reading-time: true
+        <script defer src="/assets/site.js"></script>
+    fontsize: 1rem
+    respect-user-color-scheme: true
+    toc: false
     page-layout: full
-    linestretch: 1.85
+    lang: en
+    link-external-icon: false
+    anchor-sections: true

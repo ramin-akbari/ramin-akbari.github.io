@@ -1,136 +1,105 @@
 ---
-title: "Ramin Akbari"
-toc: false
-page-layout: full
+pagetitle: "Ramin Akbari"
+description: "Ph.D. student in Computer Science and Engineering at Michigan State University. My research focuses on controlling learned representations in machine learning."
+body-classes: home-page
 ---
 
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-8}
-Hey there! I am a Ph.D. student in Computer Science and Engineering at Michigan State University, advised by [Dr. Vishnu Boddeti](https://vishnu.boddeti.net/){.advisor-link}. I work on statistical machine learning with a primary focus on the mathematics of controlling representations. My research aims to develop algorithms that mitigate bias in AI models, improve fairness, protect data privacy, and advance safe and trustworthy AI systems.
-
-I also have background in computational mechanics, specifically working with the eXtended Finite Element Method (XFEM), computational homogenization and the constitutive modeling of hyper-elastic material.
-
-* **Ph.D. Student in Computer Science** | Michigan State University
-* **M.Sc. in Structural Mechanics** | Sharif University of Technology
-* **B.Sc. in Civil Engineering** | University of Tehran
-
-<br>
-
-<div class="button-container">
-  <a href="https://github.com/ramin-akbari" class="btn btn-outline-primary btn-sm" ><i class="bi bi-github"></i> GitHub</a>
-  <a href="https://scholar.google.com/citations?user=Q2kM_tcAAAAJ&hl=en" class="btn btn-outline-primary btn-sm"><i class="bi bi-mortarboard"></i> Google Scholar</a>
-  <a href="cv.pdf" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-person"></i> CV</a>
-  <a href="https://www.linkedin.com/in/ramin-akbari-a7580025b/" class="btn btn-outline-primary btn-sm" ><i class="bi bi-linkedin"></i> LinkedIn</a>
-  <a href="mailto:akbarigh@msu.edu" class="btn btn-outline-dark btn-sm" ><i class="bi bi-envelope"></i> Email</a>
-</div>
-
-:::
-
-::: {.g-col-12 .g-col-md-4}
-![](ramin2.jpg){width="85%" .rounded}
-:::
-
-:::
-<br>
-
-## 📢 News 
-
-::: {.grid style="row-gap: 0.2rem;"}
-
-::: {.g-col-2}
-**Dec 2026**
-:::
-::: {.g-col-10}
-Our paper *SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs* was accepted to **ICLR 2027**!
-:::
-::: {.g-col-2}
-**Jan 2026**
-:::
-::: {.g-col-10}
-Extended my internship at **Sartorius** for the spring semester.
-:::
-::: {.g-col-2}
-**Sep 2025**
-:::
-::: {.g-col-10}
-Our paper *Obliviator Reveals the Cost of Nonlinear Guardedness in Concept Erasure* was accepted to **NeurIPS 2025**!
-:::
-::: {.g-col-2}
-**Aug 2025**
-:::
-::: {.g-col-10}
-Started my internship at **Sartorius** in Ann Arbor.
-:::
-::: {.g-col-2}
-**Jun 2025**
-:::
-::: {.g-col-10}
-Our paper *Homomorphically Encrypted Biometric Template Fusion and Matching* was accepted to **TBIOM**!
-:::
-
-:::
-
-## 📝 Selected Publications
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-4}
 ```{=html}
-<a class="d-block" href="posts/sonar/slides/index.html" aria-label="Open the SONAR slides">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="posts/sonar/thumbnail.png?v=3">
-    <img src="posts/sonar/radar-loop.gif" alt="" width="752" height="423" class="img-fluid w-100 rounded" loading="lazy" decoding="async">
-  </picture>
-</a>
-```
-:::
-
-::: {.g-col-12 .g-col-md-8}
-<span style="font-size: 1.15em;">**SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs**</span><br>
-<u>Ramin Akbari</u>, Mashrur Morshed, Vishnu Boddeti<br>
-*International Conference on Learning Representations (ICLR 2027)*
-
-In this work, we present **SONAR**, a method that helps masked diffusion language models explore reasoning strategies they often overlook. When generating multiple solutions to the same problem, these models can repeatedly follow the same unsuccessful approach. SONAR uses spectral analysis to measure overlap between the model’s internal representations of these solutions. It sends this information back through the model as a diversity signal, adjusting the samples’ representations to encourage different reasoning paths without changing the model’s weights. In coding and mathematics experiments, SONAR solves more problems and uncovers a wider range of valid strategies, suggesting that some reasoning abilities are already present but difficult to access through ordinary sampling.
-
-<div class="button-container">
-  <a href="posts/sonar/slides/index.html" class="btn btn-outline-success btn-sm"><i class="bi bi-file-slides"></i> Slides</a>
+<div class="profile">
+  <div class="portrait">
+    <img src="assets/ramin-akbari.webp" width="780" height="953" alt="Ramin Akbari" fetchpriority="high">
+  </div>
+  <header class="identity quarto-title-block" id="title-block-header">
+    <h1>Ramin Akbari</h1>
+    <p>Ph.D. student in Computer Science and Engineering<br>
+      <span>Michigan State University</span></p>
+  </header>
+  <div class="bio">
+    <p>I work on statistical machine learning, with a focus on the mathematics of controlling learned representations. I study how to change what a model retains to reduce bias, protect privacy, and make AI systems fairer and safer.</p>
+    <p>My advisor is <a href="https://vishnu.boddeti.net/">Dr. Vishnu Boddeti</a>.</p>
+  </div>
+  <nav class="contact-links" aria-label="Contact and profiles">
+    <a class="view-cv" href="cv.pdf">View CV <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    <a href="mailto:akbarigh@msu.edu" aria-label="Email" title="Email"><i class="bi bi-envelope" aria-hidden="true"></i><span>Email</span></a>
+    <a href="https://scholar.google.com/citations?user=Q2kM_tcAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Scholar</span></a>
+    <a href="https://github.com/ramin-akbari" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    <a href="https://www.linkedin.com/in/ramin-akbari-a7580025b/" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+  </nav>
 </div>
-:::
+```
 
-:::
+::: {.research-index}
 
----
+## Selected publications {#selected-publications}
 
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-4}
 ```{=html}
-<a class="d-block" href="posts/obliviator/neurips-slides/" aria-label="Open the Obliviator slides">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="posts/obliviator/reading-room.png">
-    <img src="posts/obliviator/reading-room.gif" alt="" width="750" height="465" class="img-fluid w-100 rounded" loading="lazy" decoding="async">
-  </picture>
-</a>
+<article class="paper" id="sonar">
+  <a class="artwork" href="posts/sonar/slides/index.html" aria-label="Open the SONAR slides">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/radar-still.webp" type="image/webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="posts/sonar/thumbnail.png">
+      <source srcset="assets/radar-loop.webp" type="image/webp">
+      <img src="posts/sonar/radar-loop.gif" alt="" width="752" height="423" loading="lazy" decoding="async">
+    </picture>
+  </a>
+  <div class="paper-info">
+    <h3 class="no-anchor"><a href="posts/sonar/slides/index.html">SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs</a></h3>
+    <p class="authors"><strong>Ramin Akbari</strong>, Mashrur Morshed, Vishnu Boddeti</p>
+    <p class="venue">International Conference on Learning Representations (ICLR&nbsp;2027)</p>
+    <div class="paper-links">
+      <a href="posts/sonar/slides/index.html"><i class="bi bi-file-slides" aria-hidden="true"></i> Slides</a>
+      <details><summary>Abstract</summary><p>In this work, we present <strong>SONAR</strong>, a method that helps masked diffusion language models explore reasoning strategies they often overlook. When generating multiple solutions to the same problem, these models can repeatedly follow the same unsuccessful approach. SONAR uses spectral analysis to measure overlap between the model’s internal representations of these solutions. It sends this information back through the model as a diversity signal, adjusting the samples’ representations to encourage different reasoning paths without changing the model’s weights. In coding and mathematics experiments, SONAR solves more problems and uncovers a wider range of valid strategies, suggesting that some reasoning abilities are already present but difficult to access through ordinary sampling.</p></details>
+    </div>
+  </div>
+</article>
+<article class="paper" id="obliviator">
+  <a class="artwork" href="posts/obliviator/neurips-slides/" aria-label="Open the Obliviator slides">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/reading-room-still.webp" type="image/webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="posts/obliviator/reading-room.png">
+      <source srcset="assets/reading-room.webp" type="image/webp">
+      <img src="posts/obliviator/reading-room.gif" alt="" width="750" height="465" loading="lazy" decoding="async">
+    </picture>
+  </a>
+  <div class="paper-info">
+    <h3 class="no-anchor"><a href="posts/obliviator/index.html">Obliviator Reveals the Cost of Nonlinear Guardedness in Concept Erasure</a></h3>
+    <p class="authors"><strong>Ramin Akbari*</strong>, Milad Afshari*, Vishnu Boddeti</p>
+    <p class="venue">Advances in Neural Information Processing Systems (NeurIPS),&nbsp;Dec&nbsp;2025</p>
+    <div class="paper-links">
+      <a href="posts/obliviator/neurips-slides/"><i class="bi bi-file-slides" aria-hidden="true"></i> Slides</a>
+      <a href="posts/obliviator/index.html">Blog</a>
+      <a href="https://arxiv.org/abs/2603.07529">arXiv</a>
+      <a href="https://github.com/ramin-akbari/Obliviator">Code</a>
+      <a href="https://openreview.net/forum?id=GcjpjIHDZn">OpenReview</a>
+      <a href="posts/obliviator/poster.png">Poster</a>
+      <details><summary>Abstract</summary><p>In this work, we present <strong>Obliviator</strong>, a method for performing concept erasure on pre-trained language models. Concept erasure poses two central challenges: first, capturing all types of dependencies between the concept and the learned representation; and second, keeping unrelated information intact. Obliviator addresses the shortcomings of current methods by guarding concepts against nonlinear adversaries while preserving more information for the same level of concept leakage compared to baselines, setting a formidable benchmark for the utility-erasure trade-off.</p></details>
+    </div>
+  </div>
+</article>
 ```
-:::
 
-::: {.g-col-12 .g-col-md-8}
-<span style="font-size: 1.15em;">**Obliviator Reveals the Cost of Nonlinear Guardedness in Concept Erasure**</span><br>
-<u>Ramin Akbari</u>\*, Milad Afshari\*, Vishnu Boddeti<br>
-*Advances in Neural Information Processing Systems (NeurIPS), Dec 2025*
+## News {#news}
 
-In this work, we present **Obliviator**, a method for performing concept erasure on pre-trained language models. Concept erasure poses two central challenges: first, capturing all types of dependencies between the concept and the learned representation; and second, keeping unrelated information intact. Obliviator addresses the shortcomings of current methods by guarding concepts against nonlinear adversaries while preserving more information for the same level of concept leakage compared to baselines, setting a formidable benchmark for the utility-erasure trade-off.
-
-
-<div class="button-container">
-  <a href="posts/obliviator/index.html" class="btn btn-outline-primary btn-sm" style=""><i class="bi bi-file-richtext"></i> Blog</a>
-  <a href="https://arxiv.org/abs/2603.07529" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-pdf"></i> arXiv</a>
-  <a href="https://github.com/ramin-akbari/Obliviator" class="btn btn-outline-dark btn-sm"><i class="bi bi-github"></i> Code</a>
-  <a href="https://openreview.net/forum?id=GcjpjIHDZn" class="btn btn-outline-success btn-sm"><i class="bi bi-journal-check"></i> OpenReview</a>
-  <a href="/posts/obliviator/poster.png" class="btn btn-outline-success btn-sm"><i class="bi bi-easel"></i> Poster</a>
-  <a href="posts/obliviator/neurips-slides/" class="btn btn-outline-success btn-sm"><i class="bi bi-file-slides"></i> Slides</a>
-</div>
-:::
+```{=html}
+<ol class="news-feed">
+  <li><time datetime="2026-12">Dec 2026</time> Our paper <a href="#sonar">SONAR</a> was accepted to <strong>ICLR 2027</strong>!</li>
+  <li><time datetime="2026-01">Jan 2026</time> I extended my internship at <strong>Sartorius</strong> for the spring semester.</li>
+  <li><time datetime="2025-09">Sep 2025</time> Our paper <a href="#obliviator">Obliviator</a> was accepted to <strong>NeurIPS 2025</strong>!</li>
+  <li><time datetime="2025-08">Aug 2025</time> I started my internship at <strong>Sartorius</strong> in Ann Arbor.</li>
+  <li><time datetime="2025-06">Jun 2025</time> Our paper <em>Homomorphically Encrypted Biometric Template Fusion and Matching</em> was accepted to <strong>TBIOM</strong>!</li>
+</ol>
+```
 
 :::
+
+## Education {#education}
+
+```{=html}
+<dl class="degrees">
+  <div><dt>Ph.D. student in Computer Science</dt> <dd>Michigan State University</dd></div>
+  <div><dt>M.Sc. in Structural Mechanics</dt> <dd>Sharif University of Technology</dd></div>
+  <div><dt>B.Sc. in Civil Engineering</dt> <dd>University of Tehran</dd></div>
+</dl>
+```
+
+My earlier work in computational mechanics covered the extended finite element method (XFEM), computational homogenization, and constitutive modeling of hyperelastic materials.

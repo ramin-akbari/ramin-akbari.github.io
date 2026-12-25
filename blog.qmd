@@ -1,13 +1,12 @@
 ---
 title: "Blog"
-page-layout: full
-title-block-banner: false
+description-meta: "Research articles by Ramin Akbari on statistical machine learning."
 body-classes: blog-page
 listing:
-  contents: posts
+  contents: "posts/*/index.qmd"
   sort: "date desc"
-  type: default
+  template: _blog.ejs.md
+  date-format: "MMM D, YYYY"
   categories: true
-  image-align: left
-  fields: [image, title,subtitle, description, categories]
+  fields: [title, image, image-still, image-animated, date, subtitle, description, categories, paperlinks, duration]
 ---
