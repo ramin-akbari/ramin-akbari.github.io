@@ -15,7 +15,7 @@ body-classes: home-page
       <span>Michigan State University</span></p>
   </header>
   <div class="bio">
-    <p>I apply mathematics to problems in statistical learning. I study how to modify the geometry of learned representations to suit a particular task.</p>
+    <p>I apply mathematics to problems in statistical learning. I study the geometry of learned representations and how to modify it for a given task.</p>
     <p>My advisor is <a href="https://vishnu.boddeti.net/">Dr. Vishnu Boddeti</a>.</p>
   </div>
   <nav class="contact-links" aria-label="Contact and profiles">
