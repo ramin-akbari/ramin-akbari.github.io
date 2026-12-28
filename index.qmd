@@ -33,6 +33,7 @@ body-classes: home-page
 ## Selected publications {#selected-publications}
 
 ```{=html}
+<p class="contribution-note">* Equal contribution</p>
 <article class="paper" id="sonar">
   <a class="artwork" href="posts/sonar/slides/index.html" aria-label="Open the SONAR slides">
     <picture>
@@ -44,7 +45,7 @@ body-classes: home-page
   </a>
   <div class="paper-info">
     <h3 class="no-anchor"><a href="posts/sonar/slides/index.html">SONAR: Spectral Diversity for Lost Reasoning Modes in Masked Diffusion LMs</a></h3>
-    <p class="authors"><strong>Ramin Akbari</strong>, Mashrur Morshed, Vishnu Boddeti</p>
+    <p class="authors"><strong>Ramin Akbari</strong>*, <span>Mashrur Morshed*</span>, <span>Vishnu Boddeti</span></p>
     <p class="venue">International Conference on Learning Representations (ICLR&nbsp;2027)</p>
     <div class="paper-links">
       <a href="posts/sonar/slides/index.html"><i class="bi bi-file-slides" aria-hidden="true"></i> Slides</a>
@@ -63,7 +64,7 @@ body-classes: home-page
   </a>
   <div class="paper-info">
     <h3 class="no-anchor"><a href="posts/obliviator/index.html">Obliviator Reveals the Cost of Nonlinear Guardedness in Concept Erasure</a></h3>
-    <p class="authors"><strong>Ramin Akbari*</strong>, Milad Afshari*, Vishnu Boddeti</p>
+    <p class="authors"><strong>Ramin Akbari</strong>*, <span>Milad Afshari*</span>, <span>Vishnu Boddeti</span></p>
     <p class="venue">Advances in Neural Information Processing Systems (NeurIPS),&nbsp;Dec&nbsp;2025</p>
     <div class="paper-links">
       <a href="posts/obliviator/neurips-slides/"><i class="bi bi-file-slides" aria-hidden="true"></i> Slides</a>
