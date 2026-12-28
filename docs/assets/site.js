@@ -33,13 +33,14 @@ function installThemePicker(header) {
   function preference() {
     try {
       const mode = localStorage.getItem(schemeKey);
+      const palette = localStorage.getItem(paletteKey);
+      if (palette === "system") return "system";
       if (mode === "default") return "light";
       if (mode === "alternate") {
-        const palette = localStorage.getItem(paletteKey);
         return palette === "tokyo-night" || palette === "rose-pine" ? palette : "dark";
       }
     } catch {} // Storage may be disabled. Selection still works on this page.
-    return "system";
+    return "tokyo-night";
   }
 
   function apply(id, save = false) {
@@ -58,7 +59,8 @@ function installThemePicker(header) {
     }
     if (!save) return;
     try {
-      if (custom) localStorage.setItem(paletteKey, id);
+      // System needs its own marker because Quarto follows the OS with no scheme key.
+      if (custom || id === "system") localStorage.setItem(paletteKey, id);
       else localStorage.removeItem(paletteKey);
       if (id === "system") localStorage.removeItem(schemeKey);
       else localStorage.setItem(schemeKey, dark ? "alternate" : "default");

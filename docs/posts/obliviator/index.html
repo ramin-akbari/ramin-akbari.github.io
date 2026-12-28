@@ -85,10 +85,15 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <script>
-  // Apply the chosen palette before Quarto paints the page.
+  // Set Quarto's dark stylesheet and the palette before the first paint.
   try {
-    const palette = localStorage.getItem("site-palette");
-    if (palette) document.documentElement.dataset.palette = palette;
+    let palette = localStorage.getItem("site-palette");
+    if (!palette && !localStorage.getItem("quarto-color-scheme")) {
+      palette = "tokyo-night";
+      localStorage.setItem("site-palette", palette);
+      localStorage.setItem("quarto-color-scheme", "alternate");
+    }
+    if (palette && palette !== "system") document.documentElement.dataset.palette = palette;
   } catch {}
 </script>
 <script defer="" src="../../assets/site.js"></script>
