@@ -104,6 +104,13 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
+<script>
+  // Apply the chosen palette before Quarto paints the page.
+  try {
+    const palette = localStorage.getItem("site-palette");
+    if (palette) document.documentElement.dataset.palette = palette;
+  } catch {}
+</script>
 <script defer="" src="./assets/site.js"></script>
 
   <script defer="" src="./assets/mathjax/tex-svg.js" type="text/javascript"></script>

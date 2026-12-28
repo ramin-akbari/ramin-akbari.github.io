@@ -59,6 +59,13 @@ format:
       mathjax: false
     include-in-header:
       text: |
+        <script>
+          // Apply the chosen palette before Quarto paints the page.
+          try {
+            const palette = localStorage.getItem("site-palette");
+            if (palette) document.documentElement.dataset.palette = palette;
+          } catch {}
+        </script>
         <script defer src="/assets/site.js"></script>
     fontsize: 1rem
     respect-user-color-scheme: true

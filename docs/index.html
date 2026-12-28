@@ -79,6 +79,13 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+  // Apply the chosen palette before Quarto paints the page.
+  try {
+    const palette = localStorage.getItem("site-palette");
+    if (palette) document.documentElement.dataset.palette = palette;
+  } catch {}
+</script>
 <script defer="" src="./assets/site.js"></script>
 
 
@@ -336,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
     <p>My advisor is <a href="https://vishnu.boddeti.net/">Dr. Vishnu Boddeti</a>.</p>
   </div>
   <nav class="contact-links" aria-label="Contact and profiles">
-    <a class="view-cv" href="cv.pdf">View CV <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    <a class="view-cv" href="cv.pdf" aria-label="View CV (PDF)" title="View CV (PDF)"><i class="bi bi-file-earmark-person" aria-hidden="true"></i>CV</a>
     <a href="mailto:akbarigh@msu.edu" aria-label="Email" title="Email"><i class="bi bi-envelope" aria-hidden="true"></i><span>Email</span></a>
     <a href="https://scholar.google.com/citations?user=Q2kM_tcAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Scholar</span></a>
     <a href="https://github.com/ramin-akbari" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
