@@ -49,11 +49,40 @@ document.addEventListener("DOMContentLoaded", () => {
     contents.append(jump);
   }
   document.querySelector("main > section")?.before(contents);
+});
 
-  // MathJax sizes the contents asynchronously. Mark only actual overflows.
+document.addEventListener("DOMContentLoaded", () => {
+  // MathJax ignores "% wrap" comments. Use them as optional line breaks
+  // only for displays that actually overflow, preserving a single TeX source.
   if (!window.ResizeObserver) return;
-  const equations = new ResizeObserver(entries => {
+  const layouts = new WeakMap();
+  // Defer writes so the new heights don't trigger another resize in this frame.
+  const equations = new ResizeObserver(entries => requestAnimationFrame(() => {
     for (const { target } of entries) {
+      let layout = layouts.get(target);
+      if (!layout && target.scrollWidth > target.clientWidth + 1 && target.querySelector("mjx-container")) {
+        const [item] = MathJax.startup.document.getMathItemsWithin([target]);
+        if (item?.math.includes("% wrap")) {
+          layout = {
+            original: item.math,
+            wrapped: item.math.replace(/(?:\\quad )?% wrap/g, "\\\\").replaceAll("\\quad", "\\;"),
+            widthEm: target.scrollWidth / parseFloat(getComputedStyle(target).fontSize),
+            compact: false
+          };
+          layouts.set(target, layout);
+        }
+      }
+      if (layout) {
+        const compact = target.clientWidth < layout.widthEm * parseFloat(getComputedStyle(target).fontSize);
+        if (compact !== layout.compact) {
+          MathJax.typesetClear([target]);
+          target.textContent = "\\[" + (compact ? layout.wrapped : layout.original) + "\\]";
+          MathJax.typeset([target]);
+          layout.compact = compact;
+        }
+      }
+
+      // Keep any remaining wide expressions scrollable by keyboard.
       const wide = target.scrollWidth > target.clientWidth + 1;
       target.classList.toggle("wide-equation", wide);
       if (wide) {
@@ -64,6 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
         for (const attr of ["tabindex", "role", "aria-label"]) target.removeAttribute(attr);
       }
     }
-  });
+  }));
   document.querySelectorAll("main .math.display").forEach(el => equations.observe(el));
 });

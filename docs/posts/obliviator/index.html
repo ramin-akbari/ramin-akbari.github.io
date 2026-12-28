@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-542c51d700cca464bdfb89b675c68b4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fa179a6117eb844f08801b808d41fb0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-542c51d700cca464bdfb89b675c68b4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9ab8c7260d500c83787c90ba1794baaa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-f561d2d73d8118c394ea80529964e049.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-9ab8c7260d500c83787c90ba1794baaa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -86,8 +86,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script defer="" src="../../assets/site.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script defer="" src="../../assets/mathjax/tex-svg.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -423,51 +422,45 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="concept-erasure-and-its-motivation">Concept Erasure and its Motivation</h2>
 <p>Concept erasure is a straightforward idea: we want to remove a specific concept from the learned representations of a model. In doing so, we must ensure that all other unrelated information in those representations remains untouched. <strong>But why would we need to erase something that has already been learned?</strong></p>
 <p>Consider a scenario where CVs are processed through a language model to generate embeddings for a downstream machine learning task. How can we guarantee the model relies solely on professional information rather than gender features encoded within those embeddings? Without specific constraints, we cannot be certain that the algorithm’s decision-making is free from unwanted information. <strong>A guaranteed solution is to remove gender-related information from the embeddings before performing the analysis.</strong></p>
-<div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="why_erasure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="A Scenario For Erasure"><img src="why_erasure.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%" alt="A Scenario For Erasure"></a></p>
+<p><a href="why_erasure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="A Scenario For Erasure"><img src="why_erasure.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="A Scenario For Erasure"></a></p>
 </figure>
 </div>
 <figcaption>A Scenario For Erasure</figcaption>
 </figure>
-</div>
 </div>
 <p>We should also note that during the training of large-scale models, we have minimal control over the specific information they encode. Furthermore, different downstream tasks may necessitate the removal of different types of information. Since retraining a foundation model for every unique requirement is impractical, it is more effective to develop methods for controlling the information within learned representations. Concept erasure studies this control, which can be applied either during training or afterward. The latter approach, known as post-hoc erasure, is our focus here.</p>
 </section>
 <section id="challenges-in-concept-erasure" class="level2">
 <h2 class="anchored" data-anchor-id="challenges-in-concept-erasure">Challenges in Concept Erasure</h2>
 <p>There are generally two challenges in concept erasure. First, we need a proxy to quantify how the unwanted concept and the learned representation are tied together. Second, we must delicately untie the unwanted information from the representation so that all unrelated information remains intact after erasure.</p>
-<div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="challenges.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Challenges in Concept Erasure"><img src="challenges.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Challenges in Concept Erasure"></a></p>
+<p><a href="challenges.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Challenges in Concept Erasure"><img src="challenges.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Challenges in Concept Erasure"></a></p>
 </figure>
 </div>
 <figcaption>Challenges in Concept Erasure</figcaption>
 </figure>
-</div>
 </div>
 <p>This makes the optimization problem for erasure quite difficult. On one hand, we want to remove information; on the other, we want to preserve information. Balancing these two competing objectives is challenging, and it is unlikely that, without a careful optimization setup, we will obtain a satisfactory result from this competition.</p>
 </section>
 <section id="utility-erasure-trade-off" class="level2">
 <h2 class="anchored" data-anchor-id="utility-erasure-trade-off">Utility-Erasure Trade-off</h2>
 <p>To evaluate the practical challenges of concept erasure, we examine the performance of current methods. Ideally, if a representation is free of a specific attribute (e.g., gender), it should be impossible to classify that attribute from the embeddings. Consequently, if a classifier maintains substantial accuracy post-erasure, the process is incomplete. This failure typically stems from optimization complexities or an inadequate proxy for measuring the dependency between the representation and the unwanted attribute.</p>
-<div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="trade-off.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Utility-Erasure Trade-off"><img src="trade-off.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:45.0%" alt="Utility-Erasure Trade-off"></a></p>
+<p><a href="trade-off.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Utility-Erasure Trade-off"><img src="trade-off.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Utility-Erasure Trade-off"></a></p>
 </figure>
 </div>
 <figcaption>Utility-Erasure Trade-off</figcaption>
 </figure>
-</div>
 </div>
 <p>The figure illustrates gender erasure on the <a href="https://arxiv.org/abs/1901.09451" class="advisor-link">BiasInBios</a> dataset. While methods like <a href="https://aclanthology.org/2022.tacl-1.67/" class="advisor-link">FaRM</a> and <a href="https://aclanthology.org/2023.eacl-main.118/" class="advisor-link">KSAL</a> leak significant gender information, <a href="https://arxiv.org/abs/2312.00194" class="advisor-link">KRaM</a> and <a href="https://aclanthology.org/2021.emnlp-main.43.pdf" class="advisor-link">AdS</a> are more effective. However, their 68% accuracy remains notably higher than the 53% random-chance baseline (majority class) for this dataset.</p>
 <p>It is very likely to see a decline in utility accuracy as a concept is erased, as we expect a trade-off between utility and erasure. This trade-off profile reveals the dynamics of the competition between information removal and preservation throughout the erasure process. Analyzing this profile, rather than a single point as the final step of erasure, provides a more comprehensive evaluation of the underlying optimization approach used to formulate the erasure problem. Furthermore, when total erasure significantly degrades downstream performance, we can select a specific point along this trade-off curve that offers a better balance between utility and the leakage of unwanted attributes.</p>
@@ -475,50 +468,44 @@ window.Quarto = {
 <section id="sec-gaurd" class="level2">
 <h2 class="anchored" data-anchor-id="sec-gaurd">Nonlinear Guardedness</h2>
 <p>Now, let’s examine what complete erasure looks like in practice. The figure below illustrates Obliviator’s performance on the same dataset discussed earlier. These representations achieve approximately 62% accuracy for gender and 92% for profession.</p>
-<div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="gaurdedness.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Nonlinear Guardedness"><img src="gaurdedness.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%" alt="Nonlinear Guardedness"></a></p>
+<p><a href="gaurdedness.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Nonlinear Guardedness"><img src="gaurdedness.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Nonlinear Guardedness"></a></p>
 </figure>
 </div>
 <figcaption>Nonlinear Guardedness</figcaption>
 </figure>
-</div>
 </div>
 <p>On the left, we see the distribution for professions, specifically physicians (green) and professors (violet). The adjacent plots show the gender distribution within each profession. As illustrated, the gender distributions within each class completely overlap, leaving no gender-related variation. Now, we can guarantee no downstream model can utilize gender-relevant information in its decision-making.</p>
 </section>
 <section id="erasure-means-statistical-independence" class="level2">
 <h2 class="anchored" data-anchor-id="erasure-means-statistical-independence">Erasure Means Statistical Independence</h2>
 <p>In the context of statistical learning, we treat embeddings and unwanted concepts as Random Variables (RVs), assuming access to samples from their joint distribution. This implies that for each embedding, the corresponding concept is known. Before erasure, a dependency, whether linear or non-linear, exists between these two variables. For erasure to be complete, this dependency must be eliminated. Mathematically, the erased representation must be statistically independent of the unwanted concept. Consequently, any method capable of quantifying and manipulating the statistical dependency between two RVs serves as a valid proxy for erasure, which can then be framed as the minimization of this quantity. However, the efficiency of the underlying optimization remains critical, as concept erasure is not just about removal but rather preserving essential information for the downstream task.</p>
-<div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="erasure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Erasure \equiv Statistical Independence"><img src="erasure.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%" alt="Erasure \equiv Statistical Independence"></a></p>
+<p><a href="erasure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Erasure ≡ Statistical Independence"><img src="erasure.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Erasure ≡ Statistical Independence"></a></p>
 </figure>
 </div>
-<figcaption>Erasure <span class="math inline">\(\equiv\)</span> Statistical Independence</figcaption>
+<figcaption>Erasure <span class="math inline">\(≡\)</span> Statistical Independence</figcaption>
 </figure>
-</div>
 </div>
 </section>
 <section id="the-cost-of-independence" class="level2">
 <h2 class="anchored" data-anchor-id="the-cost-of-independence">The Cost of Independence</h2>
 <p>Statistical dependency between two RVs, such as <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, does not necessarily imply that we can directly predict <span class="math inline">\(X\)</span> from <span class="math inline">\(Y\)</span> or vice versa. For instance, if <span class="math inline">\(X\)</span> has a uniform distribution over <span class="math inline">\([0,1]\)</span>, but conditioning on <span class="math inline">\(Y=0\)</span> shifts <span class="math inline">\(X\)</span> to a Gaussian-like distribution with a mean of <span class="math inline">\(0.5\)</span> and a variance of <span class="math inline">\(0.01\)</span>, then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> still exhibit statistical dependency. Fundamentally, two RVs <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are statistically independent if and only if <span class="math inline">\(P(X|Y)=P(X)\)</span>. That is, knowing <span class="math inline">\(Y\)</span> does not alter the distribution of <span class="math inline">\(X\)</span>, meaning the underlying random processes generating each RV are entirely decoupled.</p>
-<div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="statistical_indep.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Independence and Trade-off Dynamics"><img src="statistical_indep.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%" alt="Independence and Trade-off Dynamics"></a></p>
+<p><a href="statistical_indep.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Independence and Trade-off Dynamics"><img src="statistical_indep.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Independence and Trade-off Dynamics"></a></p>
 </figure>
 </div>
 <figcaption>Independence and Trade-off Dynamics</figcaption>
 </figure>
-</div>
 </div>
 <p>Now, consider the figure above, where two RVs <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> share a random process, and we want the transformation <span class="math inline">\(Z=f(X)\)</span> to be independent of <span class="math inline">\(Y\)</span>. Note that <span class="math inline">\(f\)</span> cannot change the fact that the origins of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are entangled. Therefore, to achieve independence, <span class="math inline">\(f\)</span> must explicitly remove the effects caused by the shared random process in <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. If the downstream task requires information from that shared process, this removal will inevitably degrade performance, this is the fundamental mechanism behind the utility-erasure trade-off.</p>
 </section>
@@ -533,25 +520,29 @@ window.Quarto = {
 <p>By selecting these function spaces carefully, this formulation becomes computationally tractable. A powerful choice is a Reproducing Kernel Hilbert Space (RKHS) with a characteristic kernel. Assuming <span class="math inline">\(\mathcal{F}\)</span> and <span class="math inline">\(\mathcal{G}\)</span> are characteristic RKHSs, we can express the covariance using the cross-covariance operator <span class="math inline">\(\mathbb{C}\mathrm{ov}_{\scriptscriptstyle YX}\)</span>:</p>
 <p><span class="math display">\[\mathrm{Cov}[f(X),g(Y)] = \langle g , \mathbb{C}\mathrm{ov}_{\scriptscriptstyle YX} f \rangle_{\mathcal{G}} \]</span></p>
 <p>While this may sound like just a change in notation, it carries something deeper: we can now analyze independence entirely through the cross-covariance operator <span class="math inline">\(\mathbb{C}\mathrm{ov}_{\scriptscriptstyle YX}\)</span>. Think of this operator as an infinite-dimensional matrix that can be approximated arbitrarily well by a finite-rank matrix. If this operator is the null operator (a matrix of all zeros), we can conclude that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent. If it is non-null, there exist functions <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> that capture a dependence. Therefore, we can take the norm of this operator as a metric for dependence. The Hilbert-Schmidt norm, the infinite-dimensional generalization of the Frobenius norm, provides such a metric, yielding the Hilbert-Schmidt Independence Criterion (<a href="https://proceedings.neurips.cc/paper_files/paper/2007/file/d5cfead94f5350c12c322b5b664544c1-Paper.pdf" class="advisor-link">HSIC</a>):</p>
-<p><span class="math display">\[ \mathrm{HSIC}(\mathcal{F},\mathcal{G},P(X,Y)) =  \|\mathbb{C}\mathrm{ov}_{\scriptscriptstyle YX}\|_{\scriptscriptstyle{HS}}^2 = 0 \iff X \perp\!\!\perp Y\]</span></p>
+<p><span class="math display">\[\begin{gathered}
+\mathrm{HSIC}(\mathcal{F},\mathcal{G},P(X,Y)) % wrap
+= \|\mathbb{C}\mathrm{ov}_{\scriptscriptstyle YX}\|_{\scriptscriptstyle{HS}}^2 = 0 \iff X \perp\!\!\perp Y
+\end{gathered}\]</span></p>
 </section>
 <section id="functional-approach-in-action" class="level2">
 <h2 class="anchored" data-anchor-id="functional-approach-in-action">Functional Approach In Action</h2>
 <p>Consider two RVs <span class="math inline">\(X = \sin(Z) + \varepsilon_x\)</span> and <span class="math inline">\(Y = \cos(Z) + \varepsilon_y\)</span>, where <span class="math inline">\(Z \sim \mathcal{U}(-\pi, \pi)\)</span> and <span class="math inline">\(\varepsilon_x, \varepsilon_y \sim \mathcal{N}(0,1)\)</span> are independent RVs. Clearly, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are dependent through their shared variable <span class="math inline">\(Z\)</span>. The figure below illustrates this example. Notice that (linear) covariance between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is almost zero in this case, failing to capture the underlying dependency.</p>
-<div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="functional.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Functional Approach in Practice"><img src="functional.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:65.0%" alt="Functional Approach in Practice"></a></p>
+<p><a href="functional.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Functional Approach in Practice"><img src="functional.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Functional Approach in Practice"></a></p>
 </figure>
 </div>
 <figcaption>Functional Approach in Practice</figcaption>
 </figure>
 </div>
-</div>
 <p>As discussed above, we can search for the functions <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> that expose the dependency between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> by maximizing their covariance:</p>
-<p><span id="eq-func-approach"><span class="math display">\[\sup_{f \in \mathcal{F}} \; \sup_{g \in \mathcal{G}} \;\mathrm{Cov}[f(X),g(Y)] \quad \text{s.t.} \quad \|f\|_{\scriptscriptstyle\mathcal{F}}=\|g\|_{\scriptscriptstyle\mathcal{G}} = 1 \tag{1}\]</span></span></p>
+<p><span id="eq-func-approach"><span class="math display">\[\begin{gathered}
+\sup_{f \in \mathcal{F}} \; \sup_{g \in \mathcal{G}} \;\mathrm{Cov}[f(X),g(Y)] \quad % wrap
+\text{s.t.} \quad \|f\|_{\scriptscriptstyle\mathcal{F}}=\|g\|_{\scriptscriptstyle\mathcal{G}} = 1
+\end{gathered} \tag{1}\]</span></span></p>
 <p>The norm constraint ensures that this optimization remains bounded when <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are dependent. Intuitively, this optimization states that, given a constrained amount of smoothness (function norm in RKHS indicates smoothness), we search for the optimal pair of functions that makes the dependency between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as linear as possible. This conceptually mirrors what typically happens in neural networks: we continuously apply non-linear transformations to the data until the very last layer, where a simple linear projection is finally used to make the prediction! The figure above demonstrates what these optimal functions look like for this specific example, and how the correlation increases significantly once the transformations are applied.</p>
 </section>
 <section id="why-functional-approach" class="level2">
@@ -564,23 +555,27 @@ window.Quarto = {
 <p>Because HSIC provides a rigorous proxy for capturing all modes of dependency between an unwanted concept and a learned representation, we can now formally define the erasure problem. Suppose <span class="math inline">\(S\)</span> is the unwanted concept, and <span class="math inline">\(Y\)</span> represents the downstream utility. Concept erasure can be framed as an optimization problem where we minimize the statistical dependency between the erased representation and <span class="math inline">\(S\)</span>, while maximizing its dependency on <span class="math inline">\(Y\)</span>, using HSIC as our proxy to measure this dependence.</p>
 <p>However, it is important to clarify that “maximizing dependency” does not imply introducing a new source of dependence. Recall that the fundamental dependency between random variables is dictated by their underlying random processes, which we cannot alter. Instead, maximizing this dependence means transforming the representation space such that the existing shared information becomes easily detectable. In essence, by requiring this shared information to remain observable through the cross-covariance operator (between <span class="math inline">\(Y\)</span> and the erased representation), we explicitly signal the optimization process to leave the corresponding structure in the data intact as it performs erasure.</p>
 <p>Let the erased representation be <span class="math inline">\(Z_\theta = \varepsilon(X;\theta)\)</span>, where <span class="math inline">\(\varepsilon\)</span> is our guarding function parameterized by <span class="math inline">\(\theta\)</span> and <span class="math inline">\(X\)</span> is the original learned representation. The optimization objective then reads:</p>
-<p><span id="eq-hsic-opt"><span class="math display">\[\inf_{\theta} \quad \overbrace{\mathrm{HSIC}(Z_\theta,S)}^{\text{Performs Erasure}} - \overbrace{\left(\mathrm{HSIC}(Z_\theta,Y) + \mathrm{HSIC}(Z_\theta,X)\right)}^{\text{Preserves Information}} \tag{2}\]</span></span></p>
+<p><span id="eq-hsic-opt"><span class="math display">\[\begin{gathered}
+\inf_{\theta} \quad \overbrace{\mathrm{HSIC}(Z_\theta,S)}^{\text{Performs Erasure}} % wrap
+{}- \overbrace{\left(\begin{gathered}
+  \mathrm{HSIC}(Z_\theta,Y) % wrap
+  {}+ \mathrm{HSIC}(Z_\theta,X)
+\end{gathered}\right)}^{\text{Preserves Information}}
+\end{gathered} \tag{2}\]</span></span></p>
 <p>As discussed above, maximizing <span class="math inline">\(\mathrm{HSIC}(Z_\theta,X)\)</span> follows a similar principle to <span class="math inline">\(\mathrm{HSIC}(Z_\theta,Y)\)</span>. By requiring the erased representation to maintain a degree of dependency on the original representation, we signal the optimization to avoid collapsing the entire feature space during the erasure.</p>
 </section>
 <section id="suboptimality-of-vanilla-optimization-setup" class="level2">
 <h2 class="anchored" data-anchor-id="suboptimality-of-vanilla-optimization-setup">Suboptimality of Vanilla Optimization Setup</h2>
 <p>While the above optimization problem employs a mathematically sound proxy for capturing dependencies, it remains susceptible to the challenge of competing objectives. In practice, we found that performing erasure through this “vanilla” single-stage setup, without specific interventions, leads to suboptimal results. Furthermore, this single-stage optimization exhibits oscillatory behavior and is highly sensitive to initialization. Varying the encoder’s starting point results in inconsistent final point in the utility-erasure trade-off space, as illustrated in the figure below:</p>
-<div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="single_step.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Single-Stage Erasure Vs Obliviator"><img src="single_step.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Single-Stage Erasure Vs Obliviator"></a></p>
+<p><a href="single_step.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Single-Stage Erasure Vs Obliviator"><img src="single_step.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Single-Stage Erasure Vs Obliviator"></a></p>
 </figure>
 </div>
 <figcaption>Single-Stage Erasure Vs Obliviator</figcaption>
 </figure>
-</div>
 </div>
 <p>The iterative approach shown in the curve above demonstrates the performance of our proposed approach, Obliviator.</p>
 </section>
@@ -604,28 +599,33 @@ window.Quarto = {
 <p>Now, we need to define the objective for finding <span class="math inline">\(f\)</span>. Keep in mind that we are intervening in the middle of the training process. This means we have performed multiple steps of gradient descent, paused the optimization, and are now defining a new objective to properly align the feature space. Suppose <span class="math inline">\(Z^i\)</span> is the output of the optimization in the current iteration, <span class="math inline">\(X\)</span> is the random variable from the previous iteration, and <span class="math inline">\(X^i\)</span> is the current input. Similar to <a href="#eq-func-approach" class="quarto-xref">Equation&nbsp;1</a>, we can write:</p>
 <p><span id="eq-evp"><span class="math display">\[\begin{gathered}
 \sup_{\{g_{\scriptscriptstyle\mathcal{I}}\}} \;\; \sup_{f} \quad
-\mathrm{Cov}[g_{x^i}(X^i), f(Z^i)]^2
-+\tau_x\,\mathrm{Cov}[g_x(X), f(Z^i)]^2
-+ \tau_y\,\mathrm{Cov}[g_y(Y),f(Z^i)]^2 \\
-\text{s.t.} \quad \sup_{g_s} \; \mathrm{Cov}[g_s(S), f(Z^i)] = 0, \quad
+\mathrm{Cov}[g_{x^i}(X^i), f(Z^i)]^2 % wrap
+{}+\tau_x\,\mathrm{Cov}[g_x(X), f(Z^i)]^2 % wrap
+{}+ \tau_y\,\mathrm{Cov}[g_y(Y),f(Z^i)]^2 \\
+\text{s.t.} \quad \sup_{g_s} \; \mathrm{Cov}[g_s(S), f(Z^i)] = 0, \quad % wrap
 \|g_{\scriptscriptstyle\mathcal{I}}\|_{\scriptscriptstyle\mathcal{G}_{\mathcal{I}}}
 = \|f\|_{\scriptscriptstyle\mathcal{F}} = \|g_s\|_{\scriptscriptstyle\mathcal{G}_{s}}= 1
 \end{gathered} \tag{3}\]</span></span></p>
 <p>This optimization results in an eigenvalue problem. Unlike gradient descent, solving an eigenvalue problem allows us to explicitly select all modes of dependency above a certain tolerance, meaning we can manually keep every mode where the corresponding eigenvalue is greater than <span class="math inline">\(\epsilon\)</span>. Each term in this optimization imposes a degree of importance for aligning the output <span class="math inline">\(f(X)\)</span> with the structures present in <span class="math inline">\(X\)</span>, <span class="math inline">\(X^i\)</span>, and <span class="math inline">\(Z^i\)</span>, while the constraint ensures <span class="math inline">\(f(X)\)</span> does not align the representation with the unwanted concept <span class="math inline">\(S\)</span>.</p>
 <p>Moreover, by introducing these intermediate RVs, we can augment the information-preserving part of the loss from <a href="#eq-hsic-opt" class="quarto-xref">Equation&nbsp;2</a>. This is exactly how we counteract the inductive bias of gradient descent. Think about what happens when we calculate HSIC against different reference variables. Each term introduces a different singular value profile. A specific structure in the data might be highly visible (associated with the largest singular value) when measured from <span class="math inline">\(Z\)</span>, but that same structure might not be the maximum singular value when measured from <span class="math inline">\(X\)</span>. Because the profiles differ, gradient descent can no longer just take the easy way out and pick the maximum singular value for <span class="math inline">\(Z\)</span>; doing so wouldn’t maximize the other terms. To make the overall optimization rewarding, the optimizer is forced to pick up and preserve a much broader spectrum of dependencies. The modified objective becomes:</p>
-<p><span id="eq-aug-opt"><span class="math display">\[\inf_{\theta} \quad \overbrace{\mathrm{HSIC}(Z_\theta,S)}^{\text{Performs Erasure}} - \overbrace{\left(\mathrm{HSIC}(Z^i_\theta,Y) + \mathrm{HSIC}(Z^i_\theta,X) + \mathrm{HSIC}(Z^i_\theta,X^i)\right)}^{\text{Preserves Information}} \tag{4}\]</span></span></p>
+<p><span id="eq-aug-opt"><span class="math display">\[\begin{gathered}
+\inf_{\theta} \quad \overbrace{\mathrm{HSIC}(Z_\theta,S)}^{\text{Performs Erasure}} % wrap
+{}- \overbrace{\left(\begin{gathered}
+  \mathrm{HSIC}(Z^i_\theta,Y) % wrap
+  {}+ \mathrm{HSIC}(Z^i_\theta,X) % wrap
+  {}+ \mathrm{HSIC}(Z^i_\theta,X^i)
+\end{gathered}\right)}^{\text{Preserves Information}}
+\end{gathered} \tag{4}\]</span></span></p>
 <p>In summary, Obliviator decomposes the single-stage optimization from <a href="#eq-hsic-opt" class="quarto-xref">Equation&nbsp;2</a> into an iterative, multi-stage process. Each iteration involves an encoder optimization step (via <a href="#eq-aug-opt" class="quarto-xref">Equation&nbsp;4</a>) followed by an eigenvalue problem (via <a href="#eq-evp" class="quarto-xref">Equation&nbsp;3</a>) that intervenes to realign the feature space. The figure below illustrates this entire cycle.</p>
-<div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="obli.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Obliviator"><img src="obli.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%" alt="Obliviator"></a></p>
+<p><a href="obli.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Obliviator"><img src="obli.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Obliviator"></a></p>
 </figure>
 </div>
 <figcaption>Obliviator</figcaption>
 </figure>
-</div>
 </div>
 
 

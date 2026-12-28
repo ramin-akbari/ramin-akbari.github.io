@@ -50,6 +50,13 @@ format:
       light: [default, light.scss]
       dark: [default, dark.scss]
     css: styles.css
+    # MathJax 3.2.2 bundles the TeX SVG glyphs, so equations need no remote fonts.
+    html-math-method:
+      method: mathjax
+      url: /assets/mathjax/tex-svg.js
+    # Omit the template's external ES6 polyfill. Modern browsers support ES6.
+    variables:
+      mathjax: false
     include-in-header:
       text: |
         <script defer src="/assets/site.js"></script>

@@ -34,27 +34,21 @@ Concept erasure is a straightforward idea: we want to remove a specific concept 
 
 Consider a scenario where CVs are processed through a language model to generate embeddings for a downstream machine learning task. How can we guarantee the model relies solely on professional information rather than gender features encoded within those embeddings? Without specific constraints, we cannot be certain that the algorithm's decision-making is free from unwanted information. **A guaranteed solution is to remove gender-related information from the embeddings before performing the analysis.**
 
-::: {style="text-align: center;"}
-![A Scenario For Erasure](why_erasure.png){fig-align="center" width="50%"}
-:::
+![A Scenario For Erasure](why_erasure.png){fig-align="center"}
 
 We should also note that during the training of large-scale models, we have minimal control over the specific information they encode. Furthermore, different downstream tasks may necessitate the removal of different types of information. Since retraining a foundation model for every unique requirement is impractical, it is more effective to develop methods for controlling the information within learned representations. Concept erasure studies this control, which can be applied either during training or afterward. The latter approach, known as post-hoc erasure, is our focus here.
 
 ## Challenges in Concept Erasure
 There are generally two challenges in concept erasure. First, we need a proxy to quantify how the unwanted concept and the learned representation are tied together. Second, we must delicately untie the unwanted information from the representation so that all unrelated information remains intact after erasure.
 
-::: {style="text-align: center;"}
-![Challenges in Concept Erasure](challenges.png){fig-align="center" width="60%"}
-:::
+![Challenges in Concept Erasure](challenges.png){fig-align="center"}
 
 This makes the optimization problem for erasure quite difficult. On one hand, we want to remove information; on the other, we want to preserve information. Balancing these two competing objectives is challenging, and it is unlikely that, without a careful optimization setup, we will obtain a satisfactory result from this competition.
 
 ## Utility-Erasure Trade-off
 To evaluate the practical challenges of concept erasure, we examine the performance of current methods. Ideally, if a representation is free of a specific attribute (e.g., gender), it should be impossible to classify that attribute from the embeddings. Consequently, if a classifier maintains substantial accuracy post-erasure, the process is incomplete. This failure typically stems from optimization complexities or an inadequate proxy for measuring the dependency between the representation and the unwanted attribute.
 
-::: {style="text-align: center;"}
-![Utility-Erasure Trade-off](trade-off.png){fig-align="center" width="45%"}
-:::
+![Utility-Erasure Trade-off](trade-off.png){fig-align="center"}
 
 The figure illustrates gender erasure on the [BiasInBios](https://arxiv.org/abs/1901.09451){.advisor-link} dataset. While methods like [FaRM](https://aclanthology.org/2022.tacl-1.67/){.advisor-link} and [KSAL](https://aclanthology.org/2023.eacl-main.118/){.advisor-link} leak significant gender information, [KRaM](https://arxiv.org/abs/2312.00194){.advisor-link} and [AdS](https://aclanthology.org/2021.emnlp-main.43.pdf){.advisor-link} are more effective. However, their 68% accuracy remains notably higher than the 53% random-chance baseline (majority class) for this dataset.
 
@@ -64,9 +58,7 @@ It is very likely to see a decline in utility accuracy as a concept is erased, a
 ## Nonlinear Guardedness {#sec-gaurd}
 Now, let's examine what complete erasure looks like in practice. The figure below illustrates Obliviator's performance on the same dataset discussed earlier. These representations achieve approximately 62% accuracy for gender and 92% for profession.
 
-::: {style="text-align: center;"}
-![Nonlinear Guardedness](gaurdedness.png){fig-align="center" width="55%"}
-:::
+![Nonlinear Guardedness](gaurdedness.png){fig-align="center"}
 
 On the left, we see the distribution for professions, specifically physicians (green) and professors (violet). The adjacent plots show the gender distribution within each profession. As illustrated, the gender distributions within each class completely overlap, leaving no gender-related variation. Now, we can guarantee no downstream model can utilize gender-relevant information in its decision-making.
 
@@ -74,16 +66,12 @@ On the left, we see the distribution for professions, specifically physicians (g
 ## Erasure Means Statistical Independence
 In the context of statistical learning, we treat embeddings and unwanted concepts as Random Variables (RVs), assuming access to samples from their joint distribution. This implies that for each embedding, the corresponding concept is known. Before erasure, a dependency, whether linear or non-linear, exists between these two variables. For erasure to be complete, this dependency must be eliminated. Mathematically, the erased representation must be statistically independent of the unwanted concept. Consequently, any method capable of quantifying and manipulating the statistical dependency between two RVs serves as a valid proxy for erasure, which can then be framed as the minimization of this quantity. However, the efficiency of the underlying optimization remains critical, as concept erasure is not just about removal but rather preserving essential information for the downstream task.
 
-::: {style="text-align: center;"}
-![Erasure $\equiv$ Statistical Independence](erasure.png){fig-align="center" width="55%"}
-:::
+![Erasure $≡$ Statistical Independence](erasure.png){fig-align="center"}
 
 ## The Cost of Independence
 Statistical dependency between two RVs, such as $X$ and $Y$, does not necessarily imply that we can directly predict $X$ from $Y$ or vice versa. For instance, if $X$ has a uniform distribution over $[0,1]$, but conditioning on $Y=0$ shifts $X$ to a Gaussian-like distribution with a mean of $0.5$ and a variance of $0.01$, then $X$ and $Y$ still exhibit statistical dependency. Fundamentally, two RVs $X$ and $Y$ are statistically independent if and only if $P(X|Y)=P(X)$. That is, knowing $Y$ does not alter the distribution of $X$, meaning the underlying random processes generating each RV are entirely decoupled.
 
-::: {style="text-align: center;"}
-![Independence and Trade-off Dynamics](statistical_indep.png){fig-align="center" width="55%"}
-:::
+![Independence and Trade-off Dynamics](statistical_indep.png){fig-align="center"}
 
 Now, consider the figure above, where two RVs $X$ and $Y$ share a random process, and we want the transformation $Z=f(X)$ to be independent of $Y$. Note that $f$ cannot change the fact that the origins of $X$ and $Y$ are entangled. Therefore, to achieve independence, $f$ must explicitly remove the effects caused by the shared random process in $X$ and $Y$. If the downstream task requires information from that shared process, this removal will inevitably degrade performance, this is the fundamental mechanism behind the utility-erasure trade-off.
 
@@ -108,19 +96,23 @@ $$\mathrm{Cov}[f(X),g(Y)] = \langle g , \mathbb{C}\mathrm{ov}_{\scriptscriptstyl
 
 While this may sound like just a change in notation, it carries something deeper: we can now analyze independence entirely through the cross-covariance operator $\mathbb{C}\mathrm{ov}_{\scriptscriptstyle YX}$. Think of this operator as an infinite-dimensional matrix that can be approximated arbitrarily well by a finite-rank matrix. If this operator is the null operator (a matrix of all zeros), we can conclude that $X$ and $Y$ are independent. If it is non-null, there exist functions $f$ and $g$ that capture a dependence. Therefore, we can take the norm of this operator as a metric for dependence. The Hilbert-Schmidt norm, the infinite-dimensional generalization of the Frobenius norm, provides such a metric, yielding the Hilbert-Schmidt Independence Criterion ([HSIC](https://proceedings.neurips.cc/paper_files/paper/2007/file/d5cfead94f5350c12c322b5b664544c1-Paper.pdf){.advisor-link}):
 
-$$ \mathrm{HSIC}(\mathcal{F},\mathcal{G},P(X,Y)) =  \|\mathbb{C}\mathrm{ov}_{\scriptscriptstyle YX}\|_{\scriptscriptstyle{HS}}^2 = 0 \iff X \perp\!\!\perp Y$$
+$$\begin{gathered}
+\mathrm{HSIC}(\mathcal{F},\mathcal{G},P(X,Y)) % wrap
+= \|\mathbb{C}\mathrm{ov}_{\scriptscriptstyle YX}\|_{\scriptscriptstyle{HS}}^2 = 0 \iff X \perp\!\!\perp Y
+\end{gathered}$$
 
 
 ## Functional Approach In Action
 Consider two RVs $X = \sin(Z) + \varepsilon_x$ and $Y = \cos(Z) + \varepsilon_y$, where $Z \sim \mathcal{U}(-\pi, \pi)$ and $\varepsilon_x, \varepsilon_y \sim \mathcal{N}(0,1)$ are independent RVs. Clearly, $X$ and $Y$ are dependent through their shared variable $Z$. The figure below illustrates this example. Notice that (linear) covariance between $X$ and $Y$ is almost zero in this case, failing to capture the underlying dependency.
 
-::: {style="text-align: center;"}
-![Functional Approach in Practice](functional.png){fig-align="center" width="65%"}
-:::
+![Functional Approach in Practice](functional.png){fig-align="center"}
 
 As discussed above, we can search for the functions $f$ and $g$ that expose the dependency between $X$ and $Y$ by maximizing their covariance:
 
-$$\sup_{f \in \mathcal{F}} \; \sup_{g \in \mathcal{G}} \;\mathrm{Cov}[f(X),g(Y)] \quad \text{s.t.} \quad \|f\|_{\scriptscriptstyle\mathcal{F}}=\|g\|_{\scriptscriptstyle\mathcal{G}} = 1$${#eq-func-approach}
+$$\begin{gathered}
+\sup_{f \in \mathcal{F}} \; \sup_{g \in \mathcal{G}} \;\mathrm{Cov}[f(X),g(Y)] \quad % wrap
+\text{s.t.} \quad \|f\|_{\scriptscriptstyle\mathcal{F}}=\|g\|_{\scriptscriptstyle\mathcal{G}} = 1
+\end{gathered}$${#eq-func-approach}
 
 The norm constraint ensures that this optimization remains bounded when $X$ and $Y$ are dependent. Intuitively, this optimization states that, given a constrained amount of smoothness (function norm in RKHS indicates smoothness), we search for the optimal pair of functions that makes the dependency between $X$ and $Y$ as linear as possible. This conceptually mirrors what typically happens in neural networks: we continuously apply non-linear transformations to the data until the very last layer, where a simple linear projection is finally used to make the prediction! The figure above demonstrates what these optimal functions look like for this specific example, and how the correlation increases significantly once the transformations are applied.
 
@@ -137,7 +129,13 @@ However, it is important to clarify that "maximizing dependency" does not imply 
 
 Let the erased representation be $Z_\theta = \varepsilon(X;\theta)$, where $\varepsilon$ is our guarding function parameterized by $\theta$ and $X$ is the original learned representation. The optimization objective then reads:
 
-$$\inf_{\theta} \quad \overbrace{\mathrm{HSIC}(Z_\theta,S)}^{\text{Performs Erasure}} - \overbrace{\left(\mathrm{HSIC}(Z_\theta,Y) + \mathrm{HSIC}(Z_\theta,X)\right)}^{\text{Preserves Information}}$${#eq-hsic-opt}
+$$\begin{gathered}
+\inf_{\theta} \quad \overbrace{\mathrm{HSIC}(Z_\theta,S)}^{\text{Performs Erasure}} % wrap
+{}- \overbrace{\left(\begin{gathered}
+  \mathrm{HSIC}(Z_\theta,Y) % wrap
+  {}+ \mathrm{HSIC}(Z_\theta,X)
+\end{gathered}\right)}^{\text{Preserves Information}}
+\end{gathered}$${#eq-hsic-opt}
 
 As discussed above, maximizing $\mathrm{HSIC}(Z_\theta,X)$ follows a similar principle to $\mathrm{HSIC}(Z_\theta,Y)$. By requiring the erased representation to maintain a degree of dependency on the original representation, we signal the optimization to avoid collapsing the entire feature space during the erasure.
 
@@ -145,9 +143,7 @@ As discussed above, maximizing $\mathrm{HSIC}(Z_\theta,X)$ follows a similar pri
 ## Suboptimality of Vanilla Optimization Setup
 While the above optimization problem employs a mathematically sound proxy for capturing dependencies, it remains susceptible to the challenge of competing objectives. In practice, we found that performing erasure through this "vanilla" single-stage setup, without specific interventions, leads to suboptimal results. Furthermore, this single-stage optimization exhibits oscillatory behavior and is highly sensitive to initialization. Varying the encoder's starting point results in inconsistent final point in the utility-erasure trade-off space, as illustrated in the figure below:
 
-::: {style="text-align: center;"}
-![Single-Stage Erasure Vs Obliviator](single_step.png){fig-align="center" width="60%"}
-:::
+![Single-Stage Erasure Vs Obliviator](single_step.png){fig-align="center"}
 
 The iterative approach shown in the curve above demonstrates the performance of our proposed approach, Obliviator.
 
@@ -178,10 +174,10 @@ Now, we need to define the objective for finding $f$. Keep in mind that we are i
 
 $$\begin{gathered}
 \sup_{\{g_{\scriptscriptstyle\mathcal{I}}\}} \;\; \sup_{f} \quad
- \mathrm{Cov}[g_{x^i}(X^i), f(Z^i)]^2
-+\tau_x\,\mathrm{Cov}[g_x(X), f(Z^i)]^2
-+ \tau_y\,\mathrm{Cov}[g_y(Y),f(Z^i)]^2 \\
-\text{s.t.} \quad \sup_{g_s} \; \mathrm{Cov}[g_s(S), f(Z^i)] = 0, \quad
+ \mathrm{Cov}[g_{x^i}(X^i), f(Z^i)]^2 % wrap
+{}+\tau_x\,\mathrm{Cov}[g_x(X), f(Z^i)]^2 % wrap
+{}+ \tau_y\,\mathrm{Cov}[g_y(Y),f(Z^i)]^2 \\
+\text{s.t.} \quad \sup_{g_s} \; \mathrm{Cov}[g_s(S), f(Z^i)] = 0, \quad % wrap
 \|g_{\scriptscriptstyle\mathcal{I}}\|_{\scriptscriptstyle\mathcal{G}_{\mathcal{I}}}
 = \|f\|_{\scriptscriptstyle\mathcal{F}} = \|g_s\|_{\scriptscriptstyle\mathcal{G}_{s}}= 1
 \end{gathered}$${#eq-evp}
@@ -190,10 +186,15 @@ This optimization results in an eigenvalue problem. Unlike gradient descent, sol
 
 Moreover, by introducing these intermediate RVs, we can augment the information-preserving part of the loss from @eq-hsic-opt. This is exactly how we counteract the inductive bias of gradient descent. Think about what happens when we calculate HSIC against different reference variables. Each term introduces a different singular value profile. A specific structure in the data might be highly visible (associated with the largest singular value) when measured from $Z$, but that same structure might not be the maximum singular value when measured from $X$. Because the profiles differ, gradient descent can no longer just take the easy way out and pick the maximum singular value for $Z$; doing so wouldn't maximize the other terms. To make the overall optimization rewarding, the optimizer is forced to pick up and preserve a much broader spectrum of dependencies. The modified objective becomes:
 
-$$\inf_{\theta} \quad \overbrace{\mathrm{HSIC}(Z_\theta,S)}^{\text{Performs Erasure}} - \overbrace{\left(\mathrm{HSIC}(Z^i_\theta,Y) + \mathrm{HSIC}(Z^i_\theta,X) + \mathrm{HSIC}(Z^i_\theta,X^i)\right)}^{\text{Preserves Information}}$${#eq-aug-opt}
+$$\begin{gathered}
+\inf_{\theta} \quad \overbrace{\mathrm{HSIC}(Z_\theta,S)}^{\text{Performs Erasure}} % wrap
+{}- \overbrace{\left(\begin{gathered}
+  \mathrm{HSIC}(Z^i_\theta,Y) % wrap
+  {}+ \mathrm{HSIC}(Z^i_\theta,X) % wrap
+  {}+ \mathrm{HSIC}(Z^i_\theta,X^i)
+\end{gathered}\right)}^{\text{Preserves Information}}
+\end{gathered}$${#eq-aug-opt}
 
 In summary, Obliviator decomposes the single-stage optimization from @eq-hsic-opt into an iterative, multi-stage process. Each iteration involves an encoder optimization step (via @eq-aug-opt) followed by an eigenvalue problem (via @eq-evp) that intervenes to realign the feature space. The figure below illustrates this entire cycle.
 
-::: {style="text-align: center;"}
-![Obliviator](obli.png){fig-align="center" width="55%"}
-:::
+![Obliviator](obli.png){fig-align="center"}
