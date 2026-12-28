@@ -443,7 +443,12 @@ footer .nav-footer .footer-items { display: flex; gap: 1.3rem; margin: 0; }
 .post-page figure { margin: 1.25rem auto; }
 .post-page figure figure { margin: 0; }
 .post-page figure figcaption { text-align: center; font: 400 .88rem/1.5 var(--serif); color: var(--muted); }
-.post-page main a.lightbox { display: block; cursor: zoom-in; }
+.post-page main a.lightbox {
+  display: block;
+  width: 80%;
+  margin-inline: auto;
+  cursor: zoom-in;
+}
 .post-page main img.figure-img {
   display: block;
   width: 100%;
